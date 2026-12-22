@@ -35,54 +35,63 @@ columns = 3
 [node name="Cell1" type="TextureRect" parent="BoardCenter/PuzzleGrid" unique_id=981544429]
 custom_minimum_size = Vector2(180, 180)
 layout_mode = 2
+mouse_filter = 0
 texture = ExtResource("2_tipki")
 expand_mode = 1
 
 [node name="Cell2" type="TextureRect" parent="BoardCenter/PuzzleGrid" unique_id=1274202216]
 custom_minimum_size = Vector2(180, 180)
 layout_mode = 2
+mouse_filter = 0
 texture = ExtResource("2_tipki")
 expand_mode = 1
 
 [node name="Cell3" type="TextureRect" parent="BoardCenter/PuzzleGrid" unique_id=1979165242]
 custom_minimum_size = Vector2(180, 180)
 layout_mode = 2
+mouse_filter = 0
 texture = ExtResource("2_tipki")
 expand_mode = 1
 
 [node name="Cell4" type="TextureRect" parent="BoardCenter/PuzzleGrid" unique_id=1176151677]
 custom_minimum_size = Vector2(180, 180)
 layout_mode = 2
+mouse_filter = 0
 texture = ExtResource("2_tipki")
 expand_mode = 1
 
 [node name="Cell5" type="TextureRect" parent="BoardCenter/PuzzleGrid" unique_id=1223782707]
 custom_minimum_size = Vector2(180, 180)
 layout_mode = 2
+mouse_filter = 0
 texture = ExtResource("2_tipki")
 expand_mode = 1
 
 [node name="Cell6" type="TextureRect" parent="BoardCenter/PuzzleGrid" unique_id=2062812996]
 custom_minimum_size = Vector2(180, 180)
 layout_mode = 2
+mouse_filter = 0
 texture = ExtResource("2_tipki")
 expand_mode = 1
 
 [node name="Cell7" type="TextureRect" parent="BoardCenter/PuzzleGrid" unique_id=2072447363]
 custom_minimum_size = Vector2(180, 180)
 layout_mode = 2
+mouse_filter = 0
 texture = ExtResource("2_tipki")
 expand_mode = 1
 
 [node name="Cell8" type="TextureRect" parent="BoardCenter/PuzzleGrid" unique_id=236489045]
 custom_minimum_size = Vector2(180, 180)
 layout_mode = 2
+mouse_filter = 0
 texture = ExtResource("2_tipki")
 expand_mode = 1
 
 [node name="Cell9" type="TextureRect" parent="BoardCenter/PuzzleGrid" unique_id=1610152486]
 custom_minimum_size = Vector2(180, 180)
 layout_mode = 2
+mouse_filter = 0
 texture = ExtResource("2_tipki")
 expand_mode = 1
 
