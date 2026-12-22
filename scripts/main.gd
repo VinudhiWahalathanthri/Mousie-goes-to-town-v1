@@ -91,6 +91,7 @@ func _on_cell_clicked(event: InputEvent, cell: TextureRect) -> void:
 				selected_tile.self_modulate = Color.WHITE
 				selected_tile.rotation_degrees = 0.0
 				print("Roads: ", get_cell_roads(cell))
+				check_neighbour(cell)
 
 				selected_tile = null
 				selected_rotation = 0.0
@@ -122,19 +123,23 @@ func check_neighbour(cell: TextureRect) -> void:
 	var index = grid_cells.find(cell)
 	if index == -1:
 		return
-	var row = index / 3
-	var col = index % 3
-	
+
 	var roads = get_cell_roads(cell)
-	
+
+	var row = int(index / 3)
+	var col = index % 3
+
 	var directions = {
 		NORTH: Vector2i(0, -1),
 		EAST: Vector2i(1, 0),
 		SOUTH: Vector2i(0, 1),
-		WEST: Vector2i(-1,0)
+		WEST: Vector2i(-1, 0)
 	}
+
 	for direction in directions:
-		if roads & direction:
+
+		if (roads & direction) != 0:
+
 			var offset = directions[direction]
 
 			var next_row = row + offset.y
@@ -149,10 +154,17 @@ func check_neighbour(cell: TextureRect) -> void:
 			var neighbour_index = next_row * 3 + next_col
 			var neighbour = grid_cells[neighbour_index]
 
-			var neighbour_roads = get_cell_roads(neighbour)
+			if is_tile(neighbour):
 
-			if neighbour_roads & OPPOSITE[direction]:
-				print(cell.name, " connects to ", neighbour.name)
-			else:
-				print(cell.name, " has a broken connection towards ", neighbour.name)
-	
+				var neighbour_roads = get_cell_roads(neighbour)
+
+				if (neighbour_roads & OPPOSITE[direction]) != 0:
+					print("VALID: ", cell.name, " connects to ", neighbour.name)
+				else:
+					print("BROKEN: ", cell.name, " does not connect to ", neighbour.name)
+			
+func is_tile(cell: TextureRect) -> bool:
+	for button in tile_buttons:
+		if cell.texture == button.texture_normal:
+			return true
+	return false
