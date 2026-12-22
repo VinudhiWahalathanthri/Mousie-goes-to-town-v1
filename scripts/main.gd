@@ -2,6 +2,26 @@ extends Control
 
 const GRASS = preload("res://assets/game/grass.png")
 
+const NORTH = 1
+const EAST = 2
+const SOUTH = 4
+const WEST = 8
+
+const OPPOSITE = {
+	NORTH: SOUTH,
+	EAST : WEST,
+	SOUTH : NORTH,
+	WEST : EAST,
+}
+
+const TITLE_ROADS = {
+	"StraightButton" : 10, #west + east = 10
+	"BendButton": 3, # north + east = 3
+	"TButton": 7, #north + east + south = 7
+	"CrossButton":15, #n +e + w+ s = 15
+	"BridgeButton":10  #west + east = 10
+}
+
 var selected_tile: TextureButton = null
 var selected_rotation: float = 0.0
 
@@ -62,7 +82,6 @@ func _on_cell_clicked(event: InputEvent, cell: TextureRect) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 
-			# A tile is selected in the tray: place it, then deselect it
 			if selected_tile != null:
 				cell.texture = selected_tile.texture_normal
 				cell.rotation_degrees = selected_rotation
@@ -71,12 +90,69 @@ func _on_cell_clicked(event: InputEvent, cell: TextureRect) -> void:
 
 				selected_tile.self_modulate = Color.WHITE
 				selected_tile.rotation_degrees = 0.0
+				print("Roads: ", get_cell_roads(cell))
 
 				selected_tile = null
 				selected_rotation = 0.0
 
-			# Nothing is selected: rotate the tile already in the cell
 			elif cell.texture != GRASS:
 				cell.rotation_degrees = roundi(cell.rotation_degrees + 90.0) % 360
-
+				print("Road connections after rotation: ", get_cell_roads(cell))
 				print("Cell rotated: ", cell.name, " to ", roundi(cell.rotation_degrees))
+				check_neighbour(cell)
+				
+				
+
+func get_cell_roads(cell: TextureRect) -> int:
+	var roads = 0
+	
+	for button in tile_buttons:
+		if cell.texture == button.texture_normal:
+			roads = TITLE_ROADS[button.name]
+			print("Matched tile: ", button.name, " | Starting roads: ", roads)
+			break
+	var turns = roundi(cell.rotation_degrees / 90.0)
+	
+	for i in range(turns):
+		roads = ((roads << 1) | (roads >> 3)) & 15
+		
+	return roads
+	
+func check_neighbour(cell: TextureRect) -> void:
+	var index = grid_cells.find(cell)
+	if index == -1:
+		return
+	var row = index / 3
+	var col = index % 3
+	
+	var roads = get_cell_roads(cell)
+	
+	var directions = {
+		NORTH: Vector2i(0, -1),
+		EAST: Vector2i(1, 0),
+		SOUTH: Vector2i(0, 1),
+		WEST: Vector2i(-1,0)
+	}
+	for direction in directions:
+		if roads & direction:
+			var offset = directions[direction]
+
+			var next_row = row + offset.y
+			var next_col = col + offset.x
+
+			if next_row < 0 or next_row >= 3:
+				continue
+
+			if next_col < 0 or next_col >= 3:
+				continue
+
+			var neighbour_index = next_row * 3 + next_col
+			var neighbour = grid_cells[neighbour_index]
+
+			var neighbour_roads = get_cell_roads(neighbour)
+
+			if neighbour_roads & OPPOSITE[direction]:
+				print(cell.name, " connects to ", neighbour.name)
+			else:
+				print(cell.name, " has a broken connection towards ", neighbour.name)
+	
