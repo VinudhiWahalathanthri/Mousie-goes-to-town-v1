@@ -1,5 +1,7 @@
 extends Control
 
+const GRASS = preload("res://assets/game/grass.png")
+
 var selected_tile: TextureButton = null
 var selected_rotation: float = 0.0
 
@@ -23,12 +25,13 @@ var selected_rotation: float = 0.0
 	$BoardCenter/PuzzleGrid/Cell9,
 ]
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	for button in tile_buttons:
+		button.pivot_offset = button.custom_minimum_size / 2.0
 		button.pressed.connect(_on_tile_pressed.bind(button))
 		
-	for cell in  grid_cells:
+	for cell in grid_cells:
+		cell.pivot_offset = cell.custom_minimum_size / 2.0
 		cell.gui_input.connect(_on_cell_clicked.bind(cell))
 
 
@@ -54,11 +57,26 @@ func _on_tile_pressed(button: TextureButton) -> void:
 	print("This is the tile selected: ", selected_tile.name)
 	print("Rotated: ", selected_rotation)
 	
-func _on_cell_clicked(event: InputEvent, cell:TextureRect):
+func _on_cell_clicked(event: InputEvent, cell: TextureRect) -> void:
+
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+
+			# A tile is selected in the tray: place it, then deselect it
 			if selected_tile != null:
 				cell.texture = selected_tile.texture_normal
 				cell.rotation_degrees = selected_rotation
-				
+
 				print("Tile placed in: ", cell.name)
+
+				selected_tile.self_modulate = Color.WHITE
+				selected_tile.rotation_degrees = 0.0
+
+				selected_tile = null
+				selected_rotation = 0.0
+
+			# Nothing is selected: rotate the tile already in the cell
+			elif cell.texture != GRASS:
+				cell.rotation_degrees = roundi(cell.rotation_degrees + 90.0) % 360
+
+				print("Cell rotated: ", cell.name, " to ", roundi(cell.rotation_degrees))
