@@ -1,6 +1,7 @@
 extends Control
 
 var selected_tile: TextureButton = null
+var selected_rotation: float = 0.0
 
 @onready var tile_buttons = [
 	$TileTray/StraightButton,
@@ -32,17 +33,32 @@ func _ready() -> void:
 
 
 func _on_tile_pressed(button: TextureButton) -> void:
-	if selected_tile != null:
-		selected_tile.self_modulate = Color.WHITE
-
-	selected_tile = button
+	
+	if selected_tile == button:
+		selected_rotation += 90.0
+		
+		if selected_rotation >= 360.0:
+			selected_rotation = 0.0
+			
+	else:
+		if selected_tile != null:
+			selected_tile.self_modulate = Color.WHITE
+			selected_tile.rotation_degrees = 0.0
+			
+		selected_tile = button
+		selected_rotation = 0.0
+			
 	selected_tile.self_modulate = Color.YELLOW
+	selected_tile.rotation_degrees = selected_rotation
 
-	print("Selected tile: ", selected_tile.name)
+	print("This is the tile selected: ", selected_tile.name)
+	print("Rotated: ", selected_rotation)
 	
 func _on_cell_clicked(event: InputEvent, cell:TextureRect):
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 			if selected_tile != null:
 				cell.texture = selected_tile.texture_normal
+				cell.rotation_degrees = selected_rotation
+				
 				print("Tile placed in: ", cell.name)
