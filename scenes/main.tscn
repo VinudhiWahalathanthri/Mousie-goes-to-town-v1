@@ -7,6 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://pt4t6703dfp" path="res://assets/game/road-t.png" id="5_ya4ey"]
 [ext_resource type="Texture2D" uid="uid://buf031n4bjuoq" path="res://assets/game/road-cross.png" id="6_eb6dy"]
 [ext_resource type="Texture2D" uid="uid://dqxmt2q3pt5vt" path="res://assets/game/road-bridge.png" id="7_trceg"]
+[ext_resource type="Texture2D" uid="uid://cf3ypujqf8kxi" path="res://assets/game/mouse.png" id="8_85g3d"]
+[ext_resource type="Texture2D" uid="uid://bbc3c1quwcc0o" path="res://assets/game/town-icon.png" id="9_choun"]
 
 [node name="Main" type="Control" unique_id=788168007]
 layout_mode = 3
@@ -144,3 +146,39 @@ layout_mode = 2
 texture_normal = ExtResource("7_trceg")
 ignore_texture_size = true
 stretch_mode = 0
+
+[node name="StartPoint" type="TextureRect" parent="." unique_id=2071739901]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -237.0
+offset_top = -58.0
+offset_right = -117.0
+offset_bottom = 62.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("8_85g3d")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EndPoint" type="TextureRect" parent="." unique_id=363332056]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 104.0
+offset_top = -86.0
+offset_right = 264.0
+offset_bottom = 74.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("9_choun")
+expand_mode = 1
+stretch_mode = 5

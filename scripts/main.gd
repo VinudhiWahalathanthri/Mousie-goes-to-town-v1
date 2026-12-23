@@ -14,6 +14,12 @@ const OPPOSITE = {
 	WEST : EAST,
 }
 
+@onready var start_point: TextureRect = $StartPoint
+@onready var end_point: TextureRect = $EndPoint
+
+
+var level_complete: bool = false
+
 const TITLE_ROADS = {
 	"StraightButton" : 10, #west + east = 10
 	"BendButton": 3, # north + east = 3
@@ -53,7 +59,6 @@ func _ready() -> void:
 	for cell in grid_cells:
 		cell.pivot_offset = cell.custom_minimum_size / 2.0
 		cell.gui_input.connect(_on_cell_clicked.bind(cell))
-
 
 func _on_tile_pressed(button: TextureButton) -> void:
 	
@@ -101,8 +106,6 @@ func _on_cell_clicked(event: InputEvent, cell: TextureRect) -> void:
 				print("Road connections after rotation: ", get_cell_roads(cell))
 				print("Cell rotated: ", cell.name, " to ", roundi(cell.rotation_degrees))
 				check_neighbour(cell)
-				
-				
 
 func get_cell_roads(cell: TextureRect) -> int:
 	var roads = 0
@@ -123,7 +126,7 @@ func check_neighbour(cell: TextureRect) -> void:
 	var index = grid_cells.find(cell)
 	if index == -1:
 		return
-
+		
 	var roads = get_cell_roads(cell)
 
 	var row = int(index / 3)
@@ -137,9 +140,7 @@ func check_neighbour(cell: TextureRect) -> void:
 	}
 
 	for direction in directions:
-
 		if (roads & direction) != 0:
-
 			var offset = directions[direction]
 
 			var next_row = row + offset.y
@@ -161,7 +162,7 @@ func check_neighbour(cell: TextureRect) -> void:
 				if (neighbour_roads & OPPOSITE[direction]) != 0:
 					print("VALID: ", cell.name, " connects to ", neighbour.name)
 				else:
-					print("BROKEN: ", cell.name, " does not connect to ", neighbour.name)
+					print("BROKEN ROAD: ", cell.name, " does not connect to ", neighbour.name)
 			
 func is_tile(cell: TextureRect) -> bool:
 	for button in tile_buttons:
