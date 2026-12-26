@@ -1,48 +1,44 @@
 extends Control
 
 const NEXT_SCENE = "res://scenes/main.tscn"
+const ART = "res://assets/story/"
+
 
 var dialogue = [
-	{
-		"name": "Narrator",
-		"text": "Once upon a time, in a little village surrounded by green hills, golden fields and blooming flowers, lived a little Country Mouse.",
-		"bg": "res://assets/story/bg1.jpg",
-		"mousie": true,
-		"mousie_pose": "res://assets/story/farming.png"
-	},
-	{
-		"name": "Narrator",
-		"text": "His days were filled with sunshine, fresh berries, and the gentle sounds of birds singing."
-	},
 
 	{
-		"name": "Narrator",
-		"text": "One lovely morning, Country Mouse discovered a little envelope waiting outside his door.",
-		"fade": true
-	},
+		"name": "Narrator", 
+		"text": "In a little village surrounded by green hills lived a cheerful Country Mouse.", 
+		"bg": "bg1.jpg",
+		"pose": "mousie-farming.png"
+		},
 	{
-		"name": "Town Mouse",
-		"text": "Dear Country Mouse, I hope you're doing well! It's been ages since we last played together."
-	},
+		"name": "Narrator", 
+		"text": "He loved his peaceful farm, but he missed his best friend, Town Mouse.", 
+		"bg": "bg2.jpg", 
+		"pose": "tmouse.png"
+		},
 	{
-		"name": "Country Mouse",
-		"text": "Oh, how wonderful! I must go visit him!"
-	},
+		"name": "Narrator", 
+		"text": "One morning, he found a little letter outside his door.", 
+		"bg": "bg4.jpg", 
+		"pose": "mousie-house.png"},
+	{"name": "Town Mouse", "text": "Dear Country Mouse, it's been ages! Why don't you come visit me in town?", "pose": "letter.png"},
+	{"name": "Town Mouse", "text": "We can explore, eat cheese and have lots of fun! Your best friend, Town Mouse."},
+	{"name": "Country Mouse", "text": "Oh, how wonderful! I must go!", "pose": "mousie-happy.png"},
 
-	{
-		"name": "Narrator",
-		"text": "Country Mouse quickly packed his tiny backpack, grabbed his favourite cheese sandwich and found his old village map.",
-		"fade": true,
-		"mousie_pose": "res://assets/story/map.png"
-	},
+	# Scene 3: Preparing for the Journey
+	{"name": "Narrator", "text": "Country Mouse packed his little backpack and took out his old village map.", "bg": "bg1.jpg", "pose": "mousie-map.png"},
+	{"name": "Narrator", "text": "Oh dear! The roads on his map were all mixed up!"},
+	{"name": "Country Mouse", "text": "How will I find my way to town?"},
+	{"name": "Country Mouse", "text": "Maybe I can put the roads back together!"},
 
-	{
-		"name": "Country Mouse",
-		"text": "Alrighty! Let's find our way to town!",
-		"fade": true,
-		"mousie_pose": "res://assets/story/cheese.png"
-	}
+	# Scene 4: The Adventure Begins
+	{"name": "Narrator", "text": "With his map and backpack ready, Country Mouse set off on his adventure.", "bg": "bg4.jpg"},
+	{"name": "Narrator", "text": "Six little road puzzles stood between him and his best friend!"},
+	{"name": "Country Mouse", "text": "Let's find our way to town!", "pose": "mousie-happy.png"},
 ]
+
 
 @onready var background: TextureRect = $Background
 @onready var mousie: TextureRect = $Mousie
@@ -57,13 +53,11 @@ var busy = false
 
 func _ready():
 	color_rect.show()
-	color_rect.modulate.a = 0.0
 	show_dialogue()
 
 
 func _input(event):
-	var clicked = event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT
-	if clicked or event.is_action_pressed("ui_accept"):
+	if event.is_action_pressed("ui_accept") or (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT):
 		next_line()
 
 
@@ -71,66 +65,43 @@ func next_line():
 	if busy:
 		return
 
-	# Still typing? Show the whole line first.
-	if text_label.visible_ratio < 1.0:
+	if text_label.visible_ratio < 1:
 		typing.kill()
-		text_label.visible_ratio = 1.0
+		text_label.visible_ratio = 1
 		return
 
 	current_line += 1
-
-	if current_line >= dialogue.size():
-		finish_story()
-		return
-
-	show_dialogue()
+	if current_line < dialogue.size():
+		show_dialogue()
+	else:
+		busy = true
+		await fade_to(1.0)
+		get_tree().change_scene_to_file(NEXT_SCENE)
 
 
 func show_dialogue():
 	var line = dialogue[current_line]
-	var speaker = line["name"]
+	busy = true
 
-	if line.get("fade", false):
-		await fade_and_change(line)
-	else:
-		change_pictures(line)
+	if line.has("bg"):
+		await fade_to(1.0)
+		background.texture = load(ART + line["bg"])
+	if line.has("pose"):
+		mousie.texture = load(ART + line["pose"])
 
-	name_label.text = "" if speaker == "Narrator" else speaker
+	name_label.text = "" if line["name"] == "Narrator" else line["name"]
 	text_label.text = line["text"]
-	text_label.visible_ratio = 0.0
+	text_label.visible_ratio = 0
+
+	if line.has("bg"):
+		await fade_to(0.0)
+	busy = false
 
 	typing = create_tween()
 	typing.tween_property(text_label, "visible_ratio", 1.0, line["text"].length() * 0.03)
 
 
-func change_pictures(line):
-	if line.has("bg"):
-		background.texture = load(line["bg"])
-	if line.has("mousie"):
-		mousie.visible = line["mousie"]
-	if line.has("mousie_pose"):
-		mousie.texture = load(line["mousie_pose"])
-
-
-func fade_to(alpha, time):
+func fade_to(alpha):
 	var tween = create_tween()
-	tween.tween_property(color_rect, "modulate:a", alpha, time)
+	tween.tween_property(color_rect, "modulate:a", alpha, 0.6)
 	await tween.finished
-
-
-func fade_and_change(line):
-	busy = true
-	await fade_to(1.0, 0.8)
-
-	change_pictures(line)
-	name_label.text = ""
-	text_label.text = ""
-
-	await fade_to(0.0, 0.8)
-	busy = false
-
-
-func finish_story():
-	busy = true
-	await fade_to(1.0, 1.2)
-	get_tree().change_scene_to_file(NEXT_SCENE)
