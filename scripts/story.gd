@@ -14,7 +14,7 @@ var dialogue = [
 		},
 	{
 		"name": "Narrator", 
-		"text": "He loved his peaceful farm, but he missed his best friend, Town Mouse.", 
+		"text": "He loved his peaceful farm, but he missed his best friend more, Town Mouse.", 
 		"bg": "bg2.jpg", 
 		"pose": "tmouse.png"
 		},
@@ -22,21 +22,54 @@ var dialogue = [
 		"name": "Narrator", 
 		"text": "One morning, he found a little letter outside his door.", 
 		"bg": "bg4.jpg", 
-		"pose": "mousie-house.png"},
-	{"name": "Town Mouse", "text": "Dear Country Mouse, it's been ages! Why don't you come visit me in town?", "pose": "letter.png"},
-	{"name": "Town Mouse", "text": "We can explore, eat cheese and have lots of fun! Your best friend, Town Mouse."},
-	{"name": "Country Mouse", "text": "Oh, how wonderful! I must go!", "pose": "mousie-happy.png"},
+		"pose": "mousie-house.png"
+		},
+	{
+		"name": "Town Mouse", 
+		"text": "Dear Country Mouse, it's been ages mann! Why don't you come visit me in town?", 
+		"pose": "letter.png"
+		},
+	{
+		"name": "Town Mouse", 
+		"text": "We can roam around, eat cheese and have lots of fun! I hope you to see you soon :D ~"
+		},
+	{
+		"name": "Country Mouse", 
+		"text": "Oh, how wonderful! I must go!", 
+		"pose": "mousie-happy.png"
+		},
 
-	# Scene 3: Preparing for the Journey
-	{"name": "Narrator", "text": "Country Mouse packed his little backpack and took out his old village map.", "bg": "bg1.jpg", "pose": "mousie-map.png"},
-	{"name": "Narrator", "text": "Oh dear! The roads on his map were all mixed up!"},
-	{"name": "Country Mouse", "text": "How will I find my way to town?"},
-	{"name": "Country Mouse", "text": "Maybe I can put the roads back together!"},
+	{
+		"name": "Narrator", 
+		"text": "Country Mouse packed his little backpack and took out his old village map.", 
+		"bg": "bg1.jpg", 
+		"pose": "mousie-map.png"
+		},
+	{
+		"name": "Narrator", 
+		"text": "Oh dear! The roads on his map were all mixed up!"
+		},
+	{
+		"name": "Country Mouse",
+		"text": "How will I find my way to town?"
+		},
+	{
+		"name": "Country Mouse", 
+		"text": "Maybe I can put the roads back together!"
+		},
 
-	# Scene 4: The Adventure Begins
-	{"name": "Narrator", "text": "With his map and backpack ready, Country Mouse set off on his adventure.", "bg": "bg4.jpg"},
-	{"name": "Narrator", "text": "Six little road puzzles stood between him and his best friend!"},
-	{"name": "Country Mouse", "text": "Let's find our way to town!", "pose": "mousie-happy.png"},
+	{
+		"name": "Narrator", 
+		"text": "With his map and backpack ready, Country Mouse set off on his adventure.", 
+		"bg": "bg4.jpg"},
+	{
+		"name": "Narrator", 
+		"text": "Six little road puzzles stood between him and his best friend!"
+		},
+	{
+		"name": "Country Mouse", 
+		"text": "Let's find our way to town!", 
+		"pose": "mousie-happy.png"},
 ]
 
 
