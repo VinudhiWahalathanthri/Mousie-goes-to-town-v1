@@ -44,10 +44,10 @@ stretch_mode = 6
 
 [node name="Mousie" type="TextureRect" parent="." unique_id=814553851]
 layout_mode = 0
-offset_left = 239.0
-offset_top = 133.0
-offset_right = 999.0
-offset_bottom = 563.0
+offset_left = 195.0
+offset_top = 97.0
+offset_right = 994.0
+offset_bottom = 605.0
 texture = ExtResource("3_of347")
 expand_mode = 1
 stretch_mode = 5
