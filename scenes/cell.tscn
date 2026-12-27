@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://2kqrgod5takv"]
+
+[ext_resource type="Texture2D" uid="uid://cai10olvq32u7" path="res://assets/game/grass.png" id="1_upbjj"]
+
+[node name="Cell1" type="TextureRect" unique_id=1691358484]
+custom_minimum_size = Vector2(180, 180)
+mouse_filter = 0
+texture = ExtResource("1_upbjj")
+expand_mode = 1

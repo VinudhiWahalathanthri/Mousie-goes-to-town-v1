@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://d4mxmdhv326hj"]
 
 [ext_resource type="Script" uid="uid://ccq1eipfi8dxu" path="res://scripts/main.gd" id="1_o6xl0"]
-[ext_resource type="Texture2D" uid="uid://cai10olvq32u7" path="res://assets/game/grass.png" id="2_tipki"]
 [ext_resource type="Texture2D" uid="uid://c4elbsl540h8a" path="res://assets/game/road-straight.png" id="3_ocx4e"]
 [ext_resource type="Texture2D" uid="uid://c7loyn5y8aiwe" path="res://assets/game/road-bend.png" id="4_choun"]
 [ext_resource type="Texture2D" uid="uid://pt4t6703dfp" path="res://assets/game/road-t.png" id="5_ya4ey"]
@@ -33,69 +32,6 @@ layout_mode = 2
 theme_override_constants/h_separation = 4
 theme_override_constants/v_separation = 4
 columns = 3
-
-[node name="Cell1" type="TextureRect" parent="BoardCenter/PuzzleGrid" unique_id=981544429]
-custom_minimum_size = Vector2(180, 180)
-layout_mode = 2
-mouse_filter = 0
-texture = ExtResource("2_tipki")
-expand_mode = 1
-
-[node name="Cell2" type="TextureRect" parent="BoardCenter/PuzzleGrid" unique_id=1274202216]
-custom_minimum_size = Vector2(180, 180)
-layout_mode = 2
-mouse_filter = 0
-texture = ExtResource("2_tipki")
-expand_mode = 1
-
-[node name="Cell3" type="TextureRect" parent="BoardCenter/PuzzleGrid" unique_id=1979165242]
-custom_minimum_size = Vector2(180, 180)
-layout_mode = 2
-mouse_filter = 0
-texture = ExtResource("2_tipki")
-expand_mode = 1
-
-[node name="Cell4" type="TextureRect" parent="BoardCenter/PuzzleGrid" unique_id=1176151677]
-custom_minimum_size = Vector2(180, 180)
-layout_mode = 2
-mouse_filter = 0
-texture = ExtResource("2_tipki")
-expand_mode = 1
-
-[node name="Cell5" type="TextureRect" parent="BoardCenter/PuzzleGrid" unique_id=1223782707]
-custom_minimum_size = Vector2(180, 180)
-layout_mode = 2
-mouse_filter = 0
-texture = ExtResource("2_tipki")
-expand_mode = 1
-
-[node name="Cell6" type="TextureRect" parent="BoardCenter/PuzzleGrid" unique_id=2062812996]
-custom_minimum_size = Vector2(180, 180)
-layout_mode = 2
-mouse_filter = 0
-texture = ExtResource("2_tipki")
-expand_mode = 1
-
-[node name="Cell7" type="TextureRect" parent="BoardCenter/PuzzleGrid" unique_id=2072447363]
-custom_minimum_size = Vector2(180, 180)
-layout_mode = 2
-mouse_filter = 0
-texture = ExtResource("2_tipki")
-expand_mode = 1
-
-[node name="Cell8" type="TextureRect" parent="BoardCenter/PuzzleGrid" unique_id=236489045]
-custom_minimum_size = Vector2(180, 180)
-layout_mode = 2
-mouse_filter = 0
-texture = ExtResource("2_tipki")
-expand_mode = 1
-
-[node name="Cell9" type="TextureRect" parent="BoardCenter/PuzzleGrid" unique_id=1610152486]
-custom_minimum_size = Vector2(180, 180)
-layout_mode = 2
-mouse_filter = 0
-texture = ExtResource("2_tipki")
-expand_mode = 1
 
 [node name="TileTray" type="VBoxContainer" parent="." unique_id=1680776253]
 layout_mode = 1
@@ -147,7 +83,7 @@ texture_normal = ExtResource("7_trceg")
 ignore_texture_size = true
 stretch_mode = 0
 
-[node name="StartPoint" type="TextureRect" parent="." unique_id=2071739901]
+[node name="StartCell" type="TextureRect" parent="." unique_id=2071739901]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -165,7 +101,7 @@ texture = ExtResource("8_85g3d")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="EndPoint" type="TextureRect" parent="." unique_id=363332056]
+[node name="EndCell" type="TextureRect" parent="." unique_id=363332056]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5

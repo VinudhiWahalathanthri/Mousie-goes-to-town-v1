@@ -2,7 +2,9 @@ extends Control
 
 const GRASS = preload("res://assets/game/grass.png")
 const ROAD_END = preload("res://assets/game/road-end.png")
+
 const ROCK = preload("res://assets/game/rock.png")
+const CELL = preload("res://scenes/cell.tscn")
 
 const NORTH = 1
 const EAST = 2
@@ -16,16 +18,25 @@ const OPPOSITE = {
 	WEST : EAST,
 }
 
-@onready var start_point: TextureRect = $StartPoint
-@onready var end_point: TextureRect = $EndPoint
+const LEVELS = [
+	["...", "M.T", "..."],
+	["....", ".R.T", "....", "M..."],
+	["....", ".RR.", ".R.T", "M.R."],
+	[".....", ".RRR.", "...R.", ".R.RT", "MR..."],
+	["...R.", ".R.R.", ".R.R.", ".R...", "M...T"],
+	["......", "..R..R", "R..R.R", ".R.R..", "....R.", "M....T"],
+]
 
-@export var START_CELL = 3
-@export var END_CELL = 5
-@export var road_ends: Dictionary[int, int] = {3: 270, 5: 270}
-@export var river_cells: Array[int] = []
-@export_file("*.tscn") var next_level = ""
+static var current_level = 0
 
-@onready var grid_size = $BoardCenter/PuzzleGrid.columns
+var grid_size = 3
+var start_cell = 0
+var end_cell = 0
+var grid_cells = []
+
+@onready var start_point: TextureRect = $StartCell
+@onready var end_point: TextureRect = $EndCell
+
 var paths = {}
 
 const DIRECTIONS = {
@@ -34,6 +45,8 @@ const DIRECTIONS = {
 	SOUTH: Vector2i(0, 1),
 	WEST: Vector2i(-1, 0),
 }
+
+@onready var grid = $BoardCenter/PuzzleGrid
 
 var level_complete: bool = false
 
@@ -56,20 +69,18 @@ var selected_rotation: float = 0.0
 	$TileTray/BridgeButton
 ]
 
-@onready var grid_cells = $BoardCenter/PuzzleGrid.get_children()
-
 func _ready() -> void:
 	for button in tile_buttons:
 		button.pivot_offset = button.custom_minimum_size / 2.0
 		button.pressed.connect(_on_tile_pressed.bind(button))
 		
-	for cell in grid_cells:
-		cell.pivot_offset = cell.custom_minimum_size / 2.0
-		cell.gui_input.connect(_on_cell_clicked.bind(cell))
-		
+	make_level()
+
 	await get_tree().process_frame
-	place_road_end(START_CELL)
-	place_road_end(END_CELL)
+	place_road_end(start_cell)
+	place_road_end(end_cell)
+	put_on_cell(start_point, start_cell)
+	put_on_cell(end_point, end_cell)
 
 func _on_tile_pressed(button: TextureButton) -> void:
 	
@@ -94,7 +105,7 @@ func _on_tile_pressed(button: TextureButton) -> void:
 	print("Rotated: ", selected_rotation)
 	
 func _on_cell_clicked(event: InputEvent, cell: TextureRect) -> void:
-	if level_complete or cell == grid_cells[START_CELL] or cell == grid_cells[END_CELL]:
+	if level_complete or cell.texture in [ROAD_END, ROCK]:
 		return
 	
 	if event is InputEventMouseButton:
@@ -146,8 +157,8 @@ func check_neighbour(cell: TextureRect) -> void:
 		
 	var roads = get_cell_roads(cell)
 
-	var row = int(index / 3)
-	var col = index % 3
+	var row = int(index / grid_size)
+	var col = index % grid_size
 
 	var directions = DIRECTIONS
 
@@ -158,13 +169,13 @@ func check_neighbour(cell: TextureRect) -> void:
 			var next_row = row + offset.y
 			var next_col = col + offset.x
 
-			if next_row < 0 or next_row >= 3:
+			if next_row < 0 or next_row >= grid_size:
 				continue
 
-			if next_col < 0 or next_col >= 3:
+			if next_col < 0 or next_col >= grid_size:
 				continue
 
-			var neighbour_index = next_row * 3 + next_col
+			var neighbour_index = next_row * grid_size + next_col
 			var neighbour = grid_cells[neighbour_index]
 
 			if is_tile(neighbour):
@@ -187,8 +198,9 @@ func is_tile(cell: TextureRect) -> bool:
 
 func find_road() -> Array:
 	
-	var to_visit = [START_CELL]
+	var to_visit = [start_cell]
 	var visited = []
+	paths = {start_cell: [start_cell]}
 
 	while not to_visit.is_empty():
 		var index = to_visit.pop_front()
@@ -204,38 +216,34 @@ func find_road() -> Array:
 			if (roads & direction) == 0:
 				continue
 
-			var next_row = int(index / 3) + DIRECTIONS[direction].y
-			var next_col = index % 3 + DIRECTIONS[direction].x
+			var next_row = int(index / grid_size) + DIRECTIONS[direction].y
+			var next_col = index % grid_size + DIRECTIONS[direction].x
 
-			if next_row < 0 or next_row >= 3:
+			if next_row < 0 or next_row >= grid_size:
 				continue
 
-			if next_col < 0 or next_col >= 3:
+			if next_col < 0 or next_col >= grid_size:
 				continue
 
-			var next_index = next_row * 3 + next_col
+			var next_index = next_row * grid_size + next_col
 			var next_roads = get_cell_roads(grid_cells[next_index])
 
 			if (next_roads & OPPOSITE[direction]) != 0:
 				to_visit.append(next_index)
+				if not paths.has(next_index):
+					paths[next_index] = paths[index] + [next_index]
 
 	return visited
 
 func check_road() -> void:
-	if not is_tile(grid_cells[START_CELL]):
-		print("ERROR: Mousie has no road to start on!")
-		return
-
 	var road = find_road()
 
-	if END_CELL in road:
+	if end_cell in road:
 		level_complete = true
 		print("SUCCESS")
-		animation(road)
+		animation(paths[end_cell])
 	else:
-		var last_cell = grid_cells[road.back()]
-		print("ERROR")
-		
+		print("ERROR: The road does not reach the town yet")
 
 func place_road_end(index: int) -> void:
 	grid_cells[index].texture = ROAD_END
@@ -248,5 +256,49 @@ func _input(event: InputEvent) -> void:
 func animation(road: Array) -> void:
 	var tween = create_tween()
 	for index in road:
-		var spot = $BoardCenter/PuzzleGrid.global_position + grid_cells[index].position + Vector2(30,30)
-		tween.tween_property(start_point, "global_position", spot, 0.4)
+		tween.tween_property(start_point, "global_position", get_spot(index, start_point), 0.4)
+
+	await tween.finished
+	next_level()
+	
+func make_level() -> void:
+	var map = LEVELS[current_level]
+	grid_size = map.size()
+	grid.columns = grid_size
+	var cell_size = 552 / grid_size - 4
+
+	for letter in "".join(map):
+		var cell = CELL.instantiate()
+		cell.custom_minimum_size = Vector2(cell_size, cell_size)
+		cell.pivot_offset = cell.custom_minimum_size / 2.0
+		cell.gui_input.connect(_on_cell_clicked.bind(cell))
+		grid.add_child(cell)
+		grid_cells.append(cell)
+		cell.name = "Cell" + str(grid_cells.size())
+
+		if letter == "M":
+			start_cell = grid_cells.size() - 1
+		elif letter == "T":
+			end_cell = grid_cells.size() - 1
+		elif letter == "R":
+			cell.texture = ROCK
+
+	print("LEVEL ", current_level + 1)
+
+
+func get_spot(index: int, picture: TextureRect) -> Vector2:
+	var cell = grid_cells[index]
+	return grid.global_position + cell.position + (cell.size - picture.size) / 2.0
+
+
+func put_on_cell(picture: TextureRect, index: int) -> void:
+	picture.size = grid_cells[index].size * 0.7
+	picture.global_position = get_spot(index, picture)
+
+
+func next_level() -> void:
+	if current_level + 1 < LEVELS.size():
+		current_level += 1
+		get_tree().reload_current_scene()
+	else:
+		print("YOU FINISHED ALL THE LEVELS!")
