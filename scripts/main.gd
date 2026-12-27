@@ -2,6 +2,7 @@ extends Control
 
 const GRASS = preload("res://assets/game/grass.png")
 const ROAD_END = preload("res://assets/game/road-end.png")
+const ROCK = preload("res://assets/game/rock.png")
 
 const NORTH = 1
 const EAST = 2
@@ -18,8 +19,14 @@ const OPPOSITE = {
 @onready var start_point: TextureRect = $StartPoint
 @onready var end_point: TextureRect = $EndPoint
 
-const START_CELL = 3
-const END_CELL = 5
+@export var START_CELL = 3
+@export var END_CELL = 5
+@export var road_ends: Dictionary[int, int] = {3: 270, 5: 270}
+@export var river_cells: Array[int] = []
+@export_file("*.tscn") var next_level = ""
+
+@onready var grid_size = $BoardCenter/PuzzleGrid.columns
+var paths = {}
 
 const DIRECTIONS = {
 	NORTH: Vector2i(0, -1),
@@ -49,17 +56,7 @@ var selected_rotation: float = 0.0
 	$TileTray/BridgeButton
 ]
 
-@onready var grid_cells = [
-	$BoardCenter/PuzzleGrid/Cell1,
-	$BoardCenter/PuzzleGrid/Cell2,
-	$BoardCenter/PuzzleGrid/Cell3,
-	$BoardCenter/PuzzleGrid/Cell4,
-	$BoardCenter/PuzzleGrid/Cell5,
-	$BoardCenter/PuzzleGrid/Cell6,
-	$BoardCenter/PuzzleGrid/Cell7,
-	$BoardCenter/PuzzleGrid/Cell8,
-	$BoardCenter/PuzzleGrid/Cell9,
-]
+@onready var grid_cells = $BoardCenter/PuzzleGrid.get_children()
 
 func _ready() -> void:
 	for button in tile_buttons:
@@ -233,10 +230,11 @@ func check_road() -> void:
 
 	if END_CELL in road:
 		level_complete = true
-		print("SUCCESS: Mousie can reach the town!")
+		print("SUCCESS")
+		animation(road)
 	else:
 		var last_cell = grid_cells[road.back()]
-		print("ERROR: The road stops at ", last_cell.name, ". It doesn't reach the town.")
+		print("ERROR")
 		
 
 func place_road_end(index: int) -> void:
@@ -246,3 +244,9 @@ func place_road_end(index: int) -> void:
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and event.keycode == KEY_R:
 		get_tree().reload_current_scene()
+		
+func animation(road: Array) -> void:
+	var tween = create_tween()
+	for index in road:
+		var spot = $BoardCenter/PuzzleGrid.global_position + grid_cells[index].position + Vector2(30,30)
+		tween.tween_property(start_point, "global_position", spot, 0.4)
