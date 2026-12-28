@@ -7,6 +7,26 @@ const ROAD_END = preload("res://assets/game/road-end.png")
 const ROCK = preload("res://assets/game/rock.png")
 const CELL = preload("res://scenes/cell.tscn")
 
+const STAR_FILLED = preload("res://assets/ui/star-filled.png")
+const STAR_OUTLINE = preload("res://assets/ui/star-outline.png")
+
+@onready var level: Label = $HUD/Level
+@onready var time_label: Label = $HUD/TimeRow/TimeLabel
+
+@onready var win_panel: Panel = $WinPanel
+
+@onready var hud_stars = $HUD/Stars.get_children()
+@onready var win_stars = $WinPanel/WinStars.get_children()
+
+const BACKGROUNDS = [
+	preload("res://assets/story/bg2.jpg"),
+	preload("res://assets/story/bg2.jpg"),
+	preload("res://assets/story/bg4.jpg"),
+	preload("res://assets/story/bg4.jpg"),
+	preload("res://assets/story/bg3.jpg"),
+	preload("res://assets/story/bg3.jpg")
+]
+
 const NORTH = 1
 const EAST = 2
 const SOUTH = 4
@@ -26,7 +46,6 @@ const DIRECTIONS = {
 	WEST: Vector2i(-1, 0)
 }
 
-# LEVELS
 
 const LEVELS = [
 	["...", "M.T", "..."],
@@ -59,7 +78,7 @@ const TILE_ROADS = {
 	$TileTray/BridgeButton
 ]
 
-# GAME VARIABLES
+
 
 var grid_size = 3
 var start_cell = 0
@@ -72,11 +91,14 @@ var selected_tile: TextureButton = null
 var selected_rotation = 0.0
 
 var level_complete = false
-
+var time = 0.0
 
 func _ready():
 	setup_tile_buttons()
 	make_level()
+	
+	level.text = "Level " + str(current_level + 1)
+	$Background.texture = BACKGROUNDS[current_level]
 
 	await get_tree().process_frame
 
@@ -271,7 +293,7 @@ func animate_road(road):
 		)
 
 	await tween.finished
-	nextLevel()
+	show_win()
 
 
 func get_spot(index, picture):
@@ -285,13 +307,50 @@ func put_on_cell(picture, index):
 	picture.global_position = get_spot(index, picture)
 
 func nextLevel():
-	if current_level + 1 < LEVELS.size():
-		current_level += 1
-		get_tree().reload_current_scene()
-	else:
-		print("YOU FINISHED ALL THE LEVELS!")
+	current_level = (current_level + 1) % LEVELS.size()
+	get_tree().reload_current_scene()
 
 
 func _input(event):
 	if event is InputEventKey and event.pressed and event.keycode == KEY_R:
 		get_tree().reload_current_scene()
+
+
+func get_stars():
+	if time < 100:
+		return 3
+	elif time < 200:
+		return 2
+	else:
+		return 1
+
+func show_win():
+	win_panel.show()
+	win_panel.scale = Vector2.ZERO
+	var tween = create_tween()
+	tween.tween_property(win_panel, "scale", Vector2.ONE, 0.4)
+	
+	for i in get_stars():
+		win_stars[i].texture = STAR_FILLED
+		await get_tree().create_timer(0.3).timeout
+
+
+func _on_restart_button_pressed():
+	get_tree().reload_current_scene()
+
+func _process(delta):
+	if level_complete:
+		return
+		
+	time += delta
+	
+	var remaining = 300 - int(time)
+	var minutes = remaining / 60
+	var secounds = remaining % 60
+	
+	time_label.text = "%02d:%02d" % [minutes, secounds]
+	for i in 3:
+		if i < get_stars():
+			hud_stars[i].texture = STAR_FILLED
+		else:
+			hud_stars[i].texture = STAR_OUTLINE

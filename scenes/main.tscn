@@ -12,19 +12,29 @@
 [ext_resource type="Texture2D" uid="uid://b6w112nf7x67e" path="res://assets/ui/star-outline.png" id="10_a8y0u"]
 [ext_resource type="Texture2D" uid="uid://ddenr5hecnmvl" path="res://assets/story/bg2.jpg" id="11_jkv2x"]
 [ext_resource type="StyleBox" uid="uid://b8krgpncfjlxs" path="res://assets/ui/wood.tres" id="12_jbj1t"]
+[ext_resource type="FontFile" uid="uid://cnqdgimx52hdw" path="res://assets/fonts/BubblegumSans-Regular.ttf" id="12_jkv2x"]
 [ext_resource type="Texture2D" uid="uid://u5p4pgg7t18a" path="res://assets/story/mousie-map.png" id="13_muem4"]
+[ext_resource type="Texture2D" uid="uid://43tgf62kc1vp" path="res://assets/story/mousie-happy.png" id="15_jbj1t"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_hpjt0"]
+font = ExtResource("12_jkv2x")
 font_size = 32
 font_color = Color(1, 0.9529412, 0.8392157, 1)
 outline_size = 8
 outline_color = Color(0.2901961, 0.17254902, 0.101960786, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_0ld40"]
+font = ExtResource("12_jkv2x")
 font_size = 30
 font_color = Color(1, 0.9529412, 0.8392157, 1)
 outline_size = 6
 outline_color = Color(0.36862746, 0.22745098, 0.14117648, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_trceg"]
+font = ExtResource("12_jkv2x")
+font_size = 40
+outline_size = 6
+outline_color = Color(0.24846607, 0.18330461, 0.062961414, 1)
 
 [node name="Main" type="Control" unique_id=788168007]
 layout_mode = 3
@@ -206,7 +216,7 @@ texture = ExtResource("9_trceg")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Time" type="Label" parent="HUD/TimeRow" unique_id=904317086]
+[node name="TimeLabel" type="Label" parent="HUD/TimeRow" unique_id=904317086]
 layout_mode = 2
 text = "Time"
 label_settings = SubResource("LabelSettings_0ld40")
@@ -238,4 +248,76 @@ stretch_mode = 5
 
 [node name="RestartButton" type="Button" parent="HUD" unique_id=519031678]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("12_jkv2x")
+theme_override_font_sizes/font_size = 30
 text = "Restart"
+
+[node name="WinPanel" type="Panel" parent="." unique_id=655127866]
+visible = false
+layout_mode = 0
+offset_left = 390.0
+offset_top = 110.0
+offset_right = 890.0
+offset_bottom = 610.0
+theme_override_styles/panel = ExtResource("12_jbj1t")
+
+[node name="Title" type="Label" parent="WinPanel" unique_id=1539124145]
+layout_mode = 0
+offset_left = 105.0
+offset_top = 55.0
+offset_right = 422.0
+offset_bottom = 110.0
+text = "Mousie Made it!!"
+label_settings = SubResource("LabelSettings_trceg")
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="WinPanel" unique_id=30966756]
+layout_mode = 0
+offset_left = 114.0
+offset_top = 121.0
+offset_right = 395.0
+offset_bottom = 332.0
+texture = ExtResource("15_jbj1t")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="WinStars" type="HBoxContainer" parent="WinPanel" unique_id=1677310919]
+layout_mode = 0
+offset_left = 171.0
+offset_top = 344.0
+offset_right = 329.0
+offset_bottom = 394.0
+alignment = 1
+
+[node name="Star1" type="TextureRect" parent="WinPanel/WinStars" unique_id=1964010417]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+texture = ExtResource("10_a8y0u")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star2" type="TextureRect" parent="WinPanel/WinStars" unique_id=1423142915]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+texture = ExtResource("10_a8y0u")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star3" type="TextureRect" parent="WinPanel/WinStars" unique_id=933515609]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+texture = ExtResource("10_a8y0u")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NextButton" type="Button" parent="WinPanel" unique_id=852659191]
+layout_mode = 0
+offset_left = 140.0
+offset_top = 428.0
+offset_right = 370.0
+offset_bottom = 472.0
+theme_override_fonts/font = ExtResource("12_jkv2x")
+theme_override_font_sizes/font_size = 30
+text = "Next"
+
+[connection signal="pressed" from="HUD/RestartButton" to="." method="_on_restart_button_pressed"]
