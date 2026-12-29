@@ -321,3 +321,4 @@ theme_override_font_sizes/font_size = 30
 text = "Next"
 
 [connection signal="pressed" from="HUD/RestartButton" to="." method="_on_restart_button_pressed"]
+[connection signal="pressed" from="WinPanel/NextButton" to="." method="_on_next_button_pressed"]

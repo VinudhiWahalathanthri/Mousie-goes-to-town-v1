@@ -18,6 +18,8 @@ const STAR_OUTLINE = preload("res://assets/ui/star-outline.png")
 @onready var hud_stars = $HUD/Stars.get_children()
 @onready var win_stars = $WinPanel/WinStars.get_children()
 
+@onready var next_button: Button = $WinPanel/NextButton
+
 const BACKGROUNDS = [
 	preload("res://assets/story/bg2.jpg"),
 	preload("res://assets/story/bg2.jpg"),
@@ -46,14 +48,19 @@ const DIRECTIONS = {
 	WEST: Vector2i(-1, 0)
 }
 
-
 const LEVELS = [
-	["...", "M.T", "..."],
-	["....", ".R.T", "....", "M..."],
-	["....", ".RR.", ".R.T", "M.R."],
-	[".....", ".RRR.", "...R.", ".R.RT", "MR..."],
-	["...R.", ".R.R.", ".R.R.", ".R...", "M...T"],
-	["......", "..R..R", "R..R.R", ".R.R..", "....R.", "M....T"]
+	# 1. Around the rock
+	["...", ".R.", "MRT"],
+	# 2. The long way round
+	["....", ".R..", "..R.", "RT.M"],
+	# 3. Big loop
+	[".....", ".RRR.", ".R...", ".R..R", "MR.T."],
+	# 4. Split paths
+	["..R..", ".R...", ".R.R.", "...RT", "MR..."],
+	# 5. Spiral to the middle
+	["......", ".RRRR.", ".R....", ".R.TR.", ".R.RR.", "MR...."],
+	# 6. The maze
+	["...R..", ".R...R", ".R.R..", ".R.RR.", ".R....", "MR.RTR"]
 ]
 
 static var current_level = 0
@@ -329,7 +336,6 @@ func show_win():
 	win_panel.scale = Vector2.ZERO
 	var tween = create_tween()
 	tween.tween_property(win_panel, "scale", Vector2.ONE, 0.4)
-	
 	for i in get_stars():
 		win_stars[i].texture = STAR_FILLED
 		await get_tree().create_timer(0.3).timeout
@@ -337,20 +343,24 @@ func show_win():
 
 func _on_restart_button_pressed():
 	get_tree().reload_current_scene()
+	
+
 
 func _process(delta):
 	if level_complete:
 		return
 		
 	time += delta
-	
 	var remaining = 300 - int(time)
 	var minutes = remaining / 60
 	var secounds = remaining % 60
-	
 	time_label.text = "%02d:%02d" % [minutes, secounds]
 	for i in 3:
 		if i < get_stars():
 			hud_stars[i].texture = STAR_FILLED
 		else:
 			hud_stars[i].texture = STAR_OUTLINE
+
+
+func _on_next_button_pressed() -> void:
+	nextLevel()
