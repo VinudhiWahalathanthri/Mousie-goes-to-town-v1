@@ -26,7 +26,7 @@ There's:
 - [Godot Engine](https://godotengine.org/) – Game engine
 - **GDScript** – For the game logic and scripts
 
-##AI Usage
+## AI Usage
 - Used claude to help me with the Breadth-First Search (BFS), a graph traversal algorithm used for pathfinding.
 - And to fix bugs in code
 
