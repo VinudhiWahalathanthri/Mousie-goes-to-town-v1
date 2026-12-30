@@ -6,8 +6,6 @@
 [ext_resource type="Texture2D" uid="uid://bkaosugi48mp0" path="res://assets/story/wood.jpg" id="3_wq8l7"]
 [ext_resource type="PackedScene" path="res://scenes/music_controls.tscn" id="20_music"]
 
-[sub_resource type="Theme" id="Theme_exayf"]
-
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2m0f7"]
 texture = ExtResource("3_wq8l7")
 axis_stretch_horizontal = 1
@@ -62,7 +60,6 @@ anchor_bottom = 1.0
 offset_top = -200.0
 grow_horizontal = 2
 grow_vertical = 0
-theme = SubResource("Theme_exayf")
 theme_override_styles/panel = SubResource("StyleBoxTexture_2m0f7")
 
 [node name="NameLabel" type="Label" parent="DialogueBox" unique_id=1556616537]
@@ -94,7 +91,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
-[node name="MusicControls" parent="." instance=ExtResource("20_music")]
+[node name="MusicControls" parent="." unique_id=11836734 instance=ExtResource("20_music")]
 layout_mode = 0
 offset_left = 1050.0
 offset_top = 20.0

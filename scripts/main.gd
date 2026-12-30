@@ -166,7 +166,6 @@ func rotate_tile(cell):
 
 func get_cell_roads(cell):
 	var roads = 0
-
 	if cell.texture == ROAD_END:
 		roads = EAST
 	else:
@@ -176,7 +175,6 @@ func get_cell_roads(cell):
 				break
 
 	var turns = roundi(cell.rotation_degrees / 90)
-
 	for i in range(turns):
 		roads = ((roads << 1) | (roads >> 3)) & 15
 
@@ -186,11 +184,9 @@ func get_cell_roads(cell):
 func is_tile(cell):
 	if cell.texture == ROAD_END:
 		return true
-
 	for button in tile_buttons:
 		if cell.texture == button.texture_normal:
 			return true
-
 	return false
 
 
@@ -202,69 +198,49 @@ func find_road():
 
 	while not to_visit.is_empty():
 		var index = to_visit.pop_front()
-
 		if index in visited:
 			continue
-
 		visited.append(index)
-
 		var roads = get_cell_roads(grid_cells[index])
-
 		for direction in DIRECTIONS:
 			if not roads & direction:
 				continue
-
 			var offset = DIRECTIONS[direction]
-
 			var row = int(index / grid_size) + offset.y
 			var col = index % grid_size + offset.x
-
 			if row < 0 or row >= grid_size:
 				continue
-
 			if col < 0 or col >= grid_size:
 				continue
-
 			var next_index = row * grid_size + col
 			var next_roads = get_cell_roads(grid_cells[next_index])
-
 			if next_roads & OPPOSITE[direction]:
 				if not next_index in visited:
 					to_visit.append(next_index)
-
 				if not paths.has(next_index):
 					paths[next_index] = paths[index] + [next_index]
-
 	return visited
 
 
 func check_road():
 	var road = find_road()
-
 	if end_cell in road:
 		level_complete = true
 		animate_road(paths[end_cell])
-
-
+		
 func make_level():
 	var map = LEVELS[current_level]
-
 	grid_size = map.size()
 	grid.columns = grid_size
-
 	var cell_size = 552 / grid_size - 4
-
 	for letter in "".join(map):
 		var cell = CELL.instantiate()
-
 		cell.custom_minimum_size = Vector2(cell_size, cell_size)
 		cell.pivot_offset = cell.custom_minimum_size / 2
 		cell.gui_input.connect(_on_cell_clicked.bind(cell))
-
 		grid.add_child(cell)
 		grid_cells.append(cell)
 		cell.name = "Cell" + str(grid_cells.size())
-
 		if letter == "M":
 			start_cell = grid_cells.size() - 1
 		elif letter == "T":
@@ -277,10 +253,8 @@ func place_road_end(index):
 	grid_cells[index].texture = ROAD_END
 	grid_cells[index].rotation_degrees = 270
 
-
 func animate_road(road):
 	var tween = create_tween()
-
 	for index in road:
 		tween.tween_property(
 			start_point,
@@ -288,14 +262,13 @@ func animate_road(road):
 			get_spot(index, start_point),
 			0.4
 		)
-
+		
 	await tween.finished
 	show_win()
 
 
 func get_spot(index, picture):
 	var cell = grid_cells[index]
-
 	return grid.global_position + cell.position + (cell.size - picture.size) / 2
 
 
@@ -304,14 +277,16 @@ func put_on_cell(picture, index):
 	picture.global_position = get_spot(index, picture)
 
 func nextLevel():
-	current_level = (current_level + 1) % LEVELS.size()
-	get_tree().reload_current_scene()
+	if current_level < LEVELS.size() - 1:
+		current_level += 1
+		get_tree().reload_current_scene()
+	else:
+		get_tree().change_scene_to_file("res://scenes/finish.tscn")
 
 
 func _input(event):
 	if event is InputEventKey and event.pressed and event.keycode == KEY_R:
 		get_tree().reload_current_scene()
-
 
 func get_stars():
 	if time < 100:
