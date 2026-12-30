@@ -26,6 +26,10 @@ There's:
 - [Godot Engine](https://godotengine.org/) – Game engine
 - **GDScript** – For the game logic and scripts
 
+##AI Usage
+- Used claude to help me with the Breadth-First Search (BFS), a graph traversal algorithm used for pathfinding.
+- And to fix bugs in code
+
 ### Art
 - Characters, game assets and illustrations drawn by me using [Sketch App](https://apps.apple.com/app/sketchbook/id883738213) (Mobile App).
 - Other Backgrounds are sourced from [Pinterest](https://www.pinterest.com/).
