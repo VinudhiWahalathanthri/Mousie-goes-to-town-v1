@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://1eimxpb3rc0i"]
+
+[ext_resource type="Texture2D" uid="uid://2tagaxttvjbm" path="res://assets/story/bg1.jpg" id="1_m504p"]
+[ext_resource type="Texture2D" uid="uid://bha680nl8c5ly" path="res://assets/story/mousie-farming.png" id="2_n8g1v"]
+[ext_resource type="Texture2D" uid="uid://bkaosugi48mp0" path="res://assets/story/wood.jpg" id="3_q7jsg"]
+[ext_resource type="PackedScene" path="res://scenes/music_controls.tscn" id="4_tr3gj"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2m0f7"]
+texture = ExtResource("3_q7jsg")
+axis_stretch_horizontal = 1
+region_rect = Rect2(14, 100, 472, 200)
+
+[sub_resource type="LabelSettings" id="LabelSettings_50jkg"]
+font_size = 30
+font_color = Color(1, 0.86, 0.55, 1)
+outline_size = 6
+outline_color = Color(0.2, 0.12, 0.07, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_kv5rx"]
+font_size = 26
+outline_size = 6
+outline_color = Color(0.2, 0.12, 0.07, 1)
+
+[node name="Finish" type="Control" unique_id=202757953]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="TextureRect" parent="." unique_id=313869986]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_m504p")
+stretch_mode = 6
+
+[node name="Mousie" type="TextureRect" parent="." unique_id=814553851]
+layout_mode = 0
+offset_left = 195.0
+offset_top = 97.0
+offset_right = 994.0
+offset_bottom = 605.0
+texture = ExtResource("2_n8g1v")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DialogueBox" type="Panel" parent="." unique_id=1777414176]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -200.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxTexture_2m0f7")
+
+[node name="NameLabel" type="Label" parent="DialogueBox" unique_id=1556616537]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 18.0
+offset_right = 450.0
+offset_bottom = 60.0
+text = "Narrator"
+label_settings = SubResource("LabelSettings_50jkg")
+
+[node name="TextLabel" type="Label" parent="DialogueBox" unique_id=541999670]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 68.0
+offset_right = 1230.0
+offset_bottom = 184.0
+text = "Once upon a time, in a little village surrounded by green hills, golden fields and blooming flowers, lived a little Country Mouse."
+label_settings = SubResource("LabelSettings_kv5rx")
+autowrap_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1195676697]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="MusicControls" parent="." unique_id=1796038442 instance=ExtResource("4_tr3gj")]
+layout_mode = 0
+offset_left = 1050.0
+offset_top = 20.0
+offset_right = 1250.0
+offset_bottom = 64.0

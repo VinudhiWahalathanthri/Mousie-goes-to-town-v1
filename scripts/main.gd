@@ -1,7 +1,6 @@
 
 extends Control
 
-
 const GRASS = preload("res://assets/game/grass.png")
 const ROAD_END = preload("res://assets/game/road-end.png")
 const ROCK = preload("res://assets/game/rock.png")
