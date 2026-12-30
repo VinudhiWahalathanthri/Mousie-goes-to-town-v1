@@ -15,6 +15,7 @@
 [ext_resource type="FontFile" uid="uid://cnqdgimx52hdw" path="res://assets/fonts/BubblegumSans-Regular.ttf" id="12_jkv2x"]
 [ext_resource type="Texture2D" uid="uid://u5p4pgg7t18a" path="res://assets/story/mousie-map.png" id="13_muem4"]
 [ext_resource type="Texture2D" uid="uid://43tgf62kc1vp" path="res://assets/story/mousie-happy.png" id="15_jbj1t"]
+[ext_resource type="PackedScene" path="res://scenes/music_controls.tscn" id="20_music"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_hpjt0"]
 font = ExtResource("12_jkv2x")
@@ -197,7 +198,7 @@ offset_left = 985.0
 offset_top = 83.0
 offset_right = 1215.0
 offset_bottom = 353.0
-theme_override_constants/separation = 30
+theme_override_constants/separation = 12
 
 [node name="Level" type="Label" parent="HUD" unique_id=1162027387]
 layout_mode = 2
@@ -251,6 +252,9 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("12_jkv2x")
 theme_override_font_sizes/font_size = 30
 text = "Restart"
+
+[node name="MusicControls" parent="HUD" instance=ExtResource("20_music")]
+layout_mode = 2
 
 [node name="WinPanel" type="Panel" parent="." unique_id=655127866]
 visible = false

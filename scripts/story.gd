@@ -90,6 +90,9 @@ func _ready():
 
 
 func _input(event):
+	if event is InputEventMouseButton and $MusicControls.get_global_rect().has_point(event.position):
+		return
+
 	if event.is_action_pressed("ui_accept") or (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT):
 		next_line()
 

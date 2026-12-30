@@ -49,17 +49,11 @@ const DIRECTIONS = {
 }
 
 const LEVELS = [
-	# 1. Around the rock
 	["...", ".R.", "MRT"],
-	# 2. The long way round
 	["....", ".R..", "..R.", "RT.M"],
-	# 3. Big loop
 	[".....", ".RRR.", ".R...", ".R..R", "MR.T."],
-	# 4. Split paths
 	["..R..", ".R...", ".R.R.", "...RT", "MR..."],
-	# 5. Spiral to the middle
 	["......", ".RRRR.", ".R....", ".R.TR.", ".R.RR.", "MR...."],
-	# 6. The maze
 	["...R..", ".R...R", ".R.R..", ".R.RR.", ".R....", "MR.RTR"]
 ]
 
@@ -84,8 +78,6 @@ const TILE_ROADS = {
 	$TileTray/CrossButton,
 	$TileTray/BridgeButton
 ]
-
-
 
 var grid_size = 3
 var start_cell = 0
@@ -114,7 +106,6 @@ func _ready():
 
 	put_on_cell(start_point, start_cell)
 	put_on_cell(end_point, end_cell)
-
 
 func setup_tile_buttons():
 	for button in tile_buttons:

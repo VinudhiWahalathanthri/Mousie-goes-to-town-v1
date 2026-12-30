@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://d3gk0bj6hmtwa" path="res://scripts/story.gd" id="1_wq8l7"]
 [ext_resource type="Texture2D" uid="uid://bha680nl8c5ly" path="res://assets/story/mousie-farming.png" id="3_of347"]
 [ext_resource type="Texture2D" uid="uid://bkaosugi48mp0" path="res://assets/story/wood.jpg" id="3_wq8l7"]
+[ext_resource type="PackedScene" path="res://scenes/music_controls.tscn" id="20_music"]
 
 [sub_resource type="Theme" id="Theme_exayf"]
 
@@ -92,3 +93,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
+
+[node name="MusicControls" parent="." instance=ExtResource("20_music")]
+layout_mode = 0
+offset_left = 1050.0
+offset_top = 20.0
+offset_right = 1250.0
+offset_bottom = 64.0
