@@ -23,8 +23,8 @@ There's:
 5. Press **F5** and help Mousie find his way to town! (ﾉ◕ヮ◕)ﾉ*:･ﾟ✧
 
 ## Built with
-- [Godot Engine](https://godotengine.org/) – Game engine
-- **GDScript** – For the game logic and scripts
+- [Godot Engine](https://godotengine.org/) Game engine
+- **GDScript** For the game logic and scripts
 
 ## AI Usage
 - Used claude to help me with the Breadth-First Search (BFS), a graph traversal algorithm used for pathfinding.
